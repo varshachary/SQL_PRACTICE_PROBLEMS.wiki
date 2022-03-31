@@ -35,3 +35,53 @@ FROM [dbo].[Orders];
 4) Set operation A-B means for A={1,2,3} and B={2,3,4}, A-B= 1
 5) Cartesian product is linking every tuple of a table with every other tuple of another table ie. A={1,2,3} and B={2,3} then we will have 6 new pairs on applying cartesian product
 6)Relational algebra is a procedural language
+Normalization:
+1NF:
+Every attribute(column) should have only single value
+for example: a table
+Name.   Phone num
+varsha  123,456
+chary   456
+becomes after 1nF
+Name.   Phone num
+varsha  123
+varsha  456
+chary   456
+2NF:
+Must be in 1NF and no partial dependency.
+Partial dependency:If the proper subset of candidate key determines non-prime attribute, it is called partial dependency.
+Example:
+STUD_NO.        COURSE_NO.        COURSE_FEE
+1           123              123
+1           124              123
+2           234              145
+
+applying 2NF
+COURSE_FEE cannot alone decide the value of COURSE_NO or STUD_NO;
+COURSE_FEE together with STUD_NO cannot decide the value of COURSE_NO;
+COURSE_FEE together with COURSE_NO cannot decide the value of STUD_NO;
+Hence,
+COURSE_FEE would be a non-prime attribute, as it does not belong to the one only candidate key {STUD_NO, COURSE_NO} ;
+But, COURSE_NO -> COURSE_FEE, i.e., COURSE_FEE is dependent on COURSE_NO, which is a proper subset of the candidate key. Non-prime attribute COURSE_FEE is dependent on a proper subset of the candidate key, which is a partial dependency and so this relation is not in 2NF.
+
+To convert the above relation to 2NF,
+we need to split the table into two tables such as :
+Table 1: STUD_NO, COURSE_NO
+Table 2: COURSE_NO, COURSE_FEE
+
+3rd NF 
+Must be in 2 NF,No transitive dependency that is a table must not be in a form where, A->B and B->c then A->C
+Example:
+In relation STUDENT given in Table 4,
+FD set: {STUD_NO -> STUD_NAME, STUD_NO -> STUD_STATE, STUD_STATE -> STUD_COUNTRY, STUD_NO -> STUD_AGE}
+Candidate Key: {STUD_NO}
+
+For this relation in table 4, STUD_NO -> STUD_STATE and STUD_STATE -> STUD_COUNTRY are true. So STUD_COUNTRY is transitively dependent on STUD_NO. It violates the third normal form. To convert it in third normal form, we will decompose the relation STUDENT (STUD_NO, STUD_NAME, STUD_PHONE, STUD_STATE, STUD_COUNTRY_STUD_AGE) as:
+STUDENT (STUD_NO, STUD_NAME, STUD_PHONE, STUD_STATE, STUD_AGE)
+STATE_COUNTRY (STATE, COUNTRY)
+
+BCNF(Boyce-Codd Normal Form)
+It should be in the Third Normal Form.
+And, for any dependency A → B, A should be a super key.
+example: https://www.studytonight.com/dbms/boyce-codd-normal-form.php
+
