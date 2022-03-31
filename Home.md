@@ -33,3 +33,4 @@ SELECT Customercity,
        SUM(Orderamount) OVER(PARTITION BY Customercity) TotalOrderAmount
 FROM [dbo].[Orders];
 4) Set operation A-B means for A={1,2,3} and B={2,3,4}, A-B= 1
+5) Cartesian product is linking every tuple of a table with every other tuple of another table ie. A={1,2,3} and B={2,3} then we will have 6 new pairs on applying cartesian product
