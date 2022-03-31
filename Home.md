@@ -32,3 +32,4 @@ SELECT Customercity,
        MIN(OrderAmount) OVER(PARTITION BY Customercity) AS MinOrderAmount, 
        SUM(Orderamount) OVER(PARTITION BY Customercity) TotalOrderAmount
 FROM [dbo].[Orders];
+4) Set operation A-B means for A={1,2,3} and B={2,3,4}, A-B= 1
