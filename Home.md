@@ -83,5 +83,9 @@ STATE_COUNTRY (STATE, COUNTRY)
 BCNF(Boyce-Codd Normal Form)
 It should be in the Third Normal Form.
 And, for any dependency A → B, A should be a super key.
-example: https://www.studytonight.com/dbms/boyce-codd-normal-form.php
+example: https://www.javatpoint.com/dbms-boyce-codd-normal-form
 
+4NF:
+It should be in BCNF
+For a dependency A → B, if for a single value of A, multiple values of B exists, then the relation will be a multi-valued dependency.
+example:https://www.javatpoint.com/dbms-forth-normal-form
