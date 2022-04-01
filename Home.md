@@ -89,3 +89,12 @@ example: https://www.javatpoint.com/dbms-boyce-codd-normal-form
 It should be in BCNF
 For a dependency A → B, if for a single value of A, multiple values of B exists, then the relation will be a multi-valued dependency.
 example:https://www.javatpoint.com/dbms-forth-normal-form
+
+
+
+Index Principle:
+a)Database is in a file and when creating a DB we specify where this file is as well.
+b)These files are split into logical blocks(not physical) of pages each 8KB.
+c)These pages have rows inside them. The number of rows on each page is not the same. Pages have rows varying according to data size, and a row can only be on one page. Indeed, SQL Server doesn’t read the rows and instead accesses the data by reading the pages.
+d)Aggregation of 8 consecutive pages called extent is formed-[Logical Batching] size is 64KB. When an extent is fully loaded, the subsequent entry is made into a new extent at the size of the entry.
+e)https://medium.com/trendyol-tech/sql-server-index-architecture-b320999547c4
